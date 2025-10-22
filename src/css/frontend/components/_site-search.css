@@ -1,0 +1,58 @@
+.site-search {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background-color: var(--theme--color--primary);
+	color: var(--theme--color--beige);
+	font-family: var(--theme--font--secondary);
+	padding-top: var(--theme--space--30);
+	padding-bottom: var(--theme--space--30);
+    display: none;
+
+    &.active {
+        display: block;
+    }
+
+    form {
+        > div {
+            position: relative;
+
+            label {
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            input[type="text"] {
+                background: none;
+                border: none;
+                border-bottom: 2px solid currentColor;
+                color: currentColor;
+                padding-left: 13ch;
+                padding-right: 13ch;
+                padding-top: var(--theme--space--20);
+                padding-bottom: var(--theme--space--20);
+                width: 100%;
+                border-radius: 0;
+                outline: none;
+
+                &:focus {
+                    border-color: black;
+                }
+            }
+
+            input[type="submit"] {
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                background: none;
+                border: none;
+                color: currentColor;
+                cursor: pointer;
+            }
+        }
+    }
+}

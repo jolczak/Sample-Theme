@@ -1,0 +1,118 @@
+.content-boxes {
+    --bg: var(--theme--color--primary);
+	padding-top: clamp(40px, 6.736vw, 97px);
+	padding-bottom: clamp(16px, 2.569vw, 37px);
+    position: relative;
+
+    &--theme-alt {
+        --bg: var(--theme--color--secondary);
+    }
+
+	&__inner {
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--theme--space--60);
+	}
+
+	&__content {
+        display: flex;
+		flex-direction: column;
+        row-gap: var(--theme--space--20);
+	}
+
+	&__items {
+		display: grid;
+		grid-template-columns: 100%;
+		gap: var(--theme--space--40);
+
+		@media (min-width: 600px) {
+			grid-template-columns: repeat(var(--cols), 1fr);
+		}
+
+		&--single {
+			grid-template-columns: 100%;
+		}
+	}
+
+    .theme-icon {
+        top: 0;
+        left: 3%;
+    }
+}
+
+.content-box {
+	background-color: var(--bg);
+	border-radius: 20px;
+	color: var(--theme--color--beige);
+	display: grid;
+	overflow: hidden;
+	place-content: stretch;
+
+	&__inner {
+		grid-area: 1 / 1;
+		padding: clamp(23px, 3.125vw, 45px) clamp(19px, 2.708vw, 39px);
+		position: relative;
+		z-index: 10;
+		display: flex;
+		flex-direction: column;
+		align-items: var(--align, flex-start);
+		row-gap: clamp(15px, 2.083vw, 30px);
+        text-align: var(--text-align, left);
+	}
+
+    &__content {
+        display: flex;
+		flex-direction: column;
+		align-items: var(--align, flex-start);
+        row-gap: var(--theme--space--10);
+    }
+
+	&__img {
+		grid-area: 1 / 1;
+        overflow: hidden;
+        position: relative;
+        opacity: .1;
+
+        img {
+            display: block;
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            top: 0;
+            left: 0;
+        }
+	}
+
+	&__tag {
+        align-self: var(--align, flex-start);
+        background-color: var(--theme--color--white);
+        color: var(--theme--color--black);
+        border-radius: 10px;
+        padding: clamp(8px, 0.833vw, 12px) clamp(12px, 1.528vw, 22px);
+        font-size: clamp(12px, 1.111vw ,16px);
+        line-height: 1.22;
+	}
+
+	&__content {
+        font-size: clamp(13px, 1.111vw, 16px);
+
+        h1, h2 {
+            font-size: clamp(20px, 2.5vw, 36px);
+            line-height: 1.32;
+        }
+
+        h3 {
+            font-size: clamp(18px, 2.083vw, 30px);
+            line-height: 1.34;
+        }
+	}
+
+	&__btn-wrapper {
+        align-items: flex-start;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--theme--space--20);
+        justify-content: var(--align, flex-start);
+	}
+}

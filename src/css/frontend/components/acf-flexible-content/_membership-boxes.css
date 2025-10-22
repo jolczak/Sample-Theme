@@ -1,0 +1,99 @@
+.membership-boxes {
+    --bg: var(--theme--color--primary);
+    padding-top: clamp(30px, 5.56vw, 80px);
+    padding-bottom: clamp(40px, 6.25vw, 90px);
+
+    &--theme-alt {
+        --bg: var(--theme--color--secondary);
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        row-gap: var(--theme--space--60);
+    }
+
+    &__content {
+        align-items: stretch;
+        display: flex;
+        flex-direction: column;
+        row-gap: var(--theme--space--30);
+
+        h3 {
+            font-size: clamp(31px, 3.13vw, 45px);
+            line-height: 1.33;
+        }
+    }
+
+    &__items {
+        display: grid;
+        grid-template-columns: 100%;
+        gap: var(--theme--space--40);
+
+        @media (min-width:600px) {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        @media (min-width:992px) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+}
+
+.membership-box {
+    background-color: var(--bg);
+    border-radius: 20px;
+    color: var(--theme--color--beige);
+    display: grid;
+    overflow: hidden;
+    place-content: stretch;
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: var(--theme--space--30);
+        grid-area: 1 / 1;
+        padding: clamp(30px, 4.17vw, 50px) clamp(20px, 2.78vw, 40px);
+        position: relative;
+        z-index: 10;
+    }
+
+    &__title {
+        font-size: clamp(24px, 2.5vw, 36px);
+        line-height: 1.326;
+    }
+
+    &__desc {
+        font-size: var(--theme--size--small);
+        line-height: 1.2;
+    }
+
+    &__btn-wrapper {
+        padding-top: var(--theme--space--10);
+    }
+
+    &__img {
+        grid-area: 1 / 1;
+        overflow: hidden;
+        position: relative;
+        opacity: .1;
+
+        img {
+            display: block;
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            top: 0;
+            left: 0;
+        }
+    }
+}
+
+.content-image + .membership-boxes {
+    @media (min-width:600px) {
+        padding-top: 0;
+    }
+}

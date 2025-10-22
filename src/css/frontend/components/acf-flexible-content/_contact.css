@@ -1,0 +1,37 @@
+.contact {
+	background-color: var(--theme--color--primary);
+	color: var(--theme--color--beige);
+	padding-top: clamp(30px, 7.778vw, 112px);
+	padding-bottom: clamp(30px, 7.778vw, 112px);
+
+	&__inner {
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--theme--space--30);
+
+		@media (min-width: 768px) {
+			align-items: center;
+			flex-direction: row;
+			column-gap: clamp(60px, 10.278vw, 148px);
+            justify-content: var(--justify, space-between);
+		}
+	}
+
+	&__content {
+        display: flex;
+        flex-direction: column;
+        row-gap: var(--theme--space--20);
+
+		@media (min-width: 768px) {
+			width: 44.2%;
+		}
+	}
+
+	&__form-wrapper {
+        color: var(--theme--color--beige);
+
+		@media (min-width: 768px) {
+			width: 55.8%;
+		}
+	}
+}

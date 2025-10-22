@@ -1,0 +1,40 @@
+body {
+	background-color: var(--theme--color--beige);
+	color: var(--theme--color--grey-dark);
+	line-height: 1.33;
+	font-family: var(--theme--font--main);
+	font-size: var(--theme--size--regular);
+	font-weight: 400;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: hidden;
+}
+
+img {
+	display: block;
+    height: auto;
+
+    &.aligncenter {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+blockquote {
+	border-left: 4px solid var(--theme--color--primary);
+	padding-top: var(--theme--space--30);
+	padding-bottom: var(--theme--space--30);
+	padding-left: var(--theme--space--30);
+}
+
+.highlight {
+	&--border {
+		border-bottom: clamp(2px, 0.417vw, 6px) solid var(--color);
+	}
+}
+
+.main-wrapper {
+    &--spaced {
+        padding-top: var(--theme--space--50);
+    }
+}

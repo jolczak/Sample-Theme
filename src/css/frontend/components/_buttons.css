@@ -1,0 +1,40 @@
+.btn {
+	--btn-bg: var(--theme--color--secondary);
+	--btn-text: var(--theme--color--beige);
+
+	background-color: var(--btn-bg);
+	border-radius: 10px;
+	border: none;
+	color: var(--btn-text);
+	cursor: pointer;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	font-weight: 400;
+	font-size: clamp(15px, 1.111vw, 16px);
+	padding: clamp(10px, 0.83vw, 12px) clamp(20px, 1.53vw, 22px);
+	text-decoration: none;
+	column-gap: clamp(8px, 1.04vw, 15px);
+
+	svg {
+		height: 1.4em;
+		width: 1.4em;
+	}
+
+	&:hover {
+		box-shadow: var(--theme--shadow--20);
+		--btn-bg: var(--theme--color--grey-dark);
+		--btn-text: var(--theme--color--beige);
+	}
+
+	&--alt {
+		--btn-bg: var(--theme--color--white);
+		--btn-text: var(--theme--color--primary);
+
+		&:hover {
+			--btn-bg: var(--theme--color--beige-dark);
+			--btn-text: var(--theme--color--grey-dark);
+		}
+	}
+}

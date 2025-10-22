@@ -1,0 +1,147 @@
+.menu-main-container {
+    @media (max-width: 990px) {
+        background-color: var(--theme--color--white);
+        color: var(--theme--color--black);
+        position: fixed;
+        width: 260px;
+        right: 0;
+        top: 0;
+        height: 100dvh;
+        padding: var(--theme--space--60) var(--theme--space--30) var(--theme--space--30);
+        transition: transform .2s ease-out;
+        transform: translateX(110%);
+        box-shadow: var(--theme--shadow--10);
+        
+        &.active {
+            transform: translateX(0%);
+        }
+        
+        .close {
+            background: none;
+            border: none;
+            color: currentColor;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0;
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 44px;
+            width: 44px;
+            
+            svg {
+                display: block;
+                height: 60%;
+                width: 60%;
+            }
+        }
+    }
+    
+    @media (min-width:992px) {
+        .close {
+            display: none;
+        }
+    }
+    
+    .menu {
+        flex-direction: column;
+        align-items: stretch;
+        row-gap: var(--theme--space--10);
+        display: flex;
+        
+        @media (min-width: 992px) {
+            flex-direction: row;
+            align-items: center;
+            column-gap: 1.25rem;
+        }
+    }
+    
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        
+        a {
+            color: currentColor;
+            text-decoration: none;
+            font-size: clamp(13px, 1.111vw, 16px);
+            
+            &:hover {
+                text-decoration: underline;
+            }
+            
+            @media (max-width:991px) {
+                font-size: 20px;
+                padding: 10px;
+            }
+        }
+        
+        > .menu-item-has-children {
+            position: relative;
+            
+            > a {
+                align-items: center;
+                display: flex;
+                position: relative;
+                gap: 6px;
+                
+                &:after,
+                svg {
+                    content: '';
+                    display: block;
+                    height: 1.2em;
+                    width: 1.2em;
+                }
+                
+                &.theme-icon--appended {
+                    &:after {
+                        display: none;
+                    }
+                }
+            }
+            
+            > .sub-menu {
+                flex-direction: column;
+                padding-left: var(--theme--space--20);
+                
+                @media (min-width: 992px) {
+                    box-shadow: var(--theme--shadow--10);
+                    display: none;
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%) translateY(10px);
+                    top: 100%;
+                    width: 240px;
+                    border-radius: 10px;
+                    background-color: var(--theme--color--white);
+                    color: var(--theme--color--black);
+                    border: 1px solid var(--theme--color--black);
+                    padding: var(--theme--space--20);
+                }
+                
+                @media (max-width:991px) {
+                    display: flex;
+                    gap: 8px;
+                    margin-top: 8px;
+                }
+            }
+            
+            &:hover {
+                &:before {
+                    content: '';
+                    width: 100%;
+                    height: 10px;
+                    position: absolute;
+                    top: 100%;
+                    left: 50%;
+                    transform: translateX(-50%);
+                }
+                > .sub-menu {
+                    display: flex;
+                }
+            }
+        }
+    }
+}

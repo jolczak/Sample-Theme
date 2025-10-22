@@ -1,0 +1,29 @@
+:root {
+    --theme--color--primary: #18181b;
+    --theme--color--secondary: #be5103;
+    --theme--color--beige: #E6E3DE;
+    --theme--color--beige-dark: #e3ddd7;
+    --theme--color--grey-dark: #111A29;
+    --theme--color--black: #000000;
+    --theme--color--white: #ffffff;
+
+    --theme--shadow--10: 0 0 10px rgba(0,0,0,0.1);
+    --theme--shadow--20: 0 0 10px rgba(0,0,0,0.2);
+    --theme--shadow--30: 0 0 30px rgba(0,0,0,0.3);
+
+    --theme--font--main: 'Avenir', sans-serif;
+    --theme--font--secondary: var(--theme--font--main);
+
+    --theme--size--small: clamp(12px, 1.04vw, 15px);
+    --theme--size--regular: clamp(15px, 1.25vw, 18px);
+    --theme--size--medium: clamp(18px, 1.46vw, 21px);
+
+    --theme--space--10: clamp(12px, 1.25vw, 18px);
+    --theme--space--20: clamp(14px, 1.46vw, 21px);
+    --theme--space--30: clamp(16px, 1.74vw, 25px);
+    --theme--space--40: clamp(26px, 2.57vw, 37px);
+    --theme--space--50: clamp(32px, 3.33vw, 48px);
+    --theme--space--60: clamp(38px, 5.21vw, 75px);
+    --theme--space--70: clamp(64px, 6.25vw, 90px);
+    --theme--space--80: clamp(92px, 7.78vw, 112px);
+}

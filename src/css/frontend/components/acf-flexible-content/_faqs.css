@@ -1,0 +1,94 @@
+.faqs {
+	background-color: var(--theme--color--primary);
+	color: var(--theme--color--beige);
+	padding-top: clamp(30px, 8.68vw, 125px);
+	padding-bottom: clamp(30px, 8.68vw, 125px);
+
+	&__inner {
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--theme--space--30);
+
+		@media (min-width: 768px) {
+			align-items: center;
+			flex-direction: row;
+			column-gap: clamp(30px, 6.74vw, 97px);
+		}
+	}
+
+    &__main {
+        display: flex;
+        flex-direction: column;
+        row-gap: var(--theme--space--20);
+
+        @media (min-width:768px) {
+            width: 50.5%;
+        }
+    }
+
+	&__content {
+        display: flex;
+        flex-direction: column;
+        row-gap: var(--theme--space--20);
+
+        h2 {
+            font-size: clamp(24px, 2.92vw, 42px);
+        }
+	}
+
+	&__items {
+        @media (min-width:768px) {
+            width: 49.5%;
+        }
+	}
+
+    &__btn-wrapper {
+        align-items: flex-start;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--theme--space--20);
+        justify-content: flex-start;
+    }
+}
+
+.faq-item {
+	--display: none;
+    --rotate: 0deg;
+
+	&--active {
+		--display: block;
+        --rotate: 180deg;
+	}
+
+	&__toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: none;
+        border: none;
+        color: currentColor;
+        padding: 0;
+        line-height: 1.35;
+        font-size: var(--theme--size--medium);
+        font-family: var(--theme--font--secondary);
+        text-align: left;
+        column-gap: clamp(15px, 2.08vw, 30px);
+        padding-top: clamp(14px, 1.6vw, 23px);
+        padding-bottom: clamp(14px, 1.6vw, 23px);
+        border-bottom: 2px solid currentColor;
+        cursor: pointer;
+
+		.theme-icon {
+            height: 1em;
+            width: 1em;
+            flex-shrink: 0;
+            transform: rotate(var(--rotate));
+		}
+	}
+
+	&__content {
+		display: var(--display);
+        padding: var(--theme--space--20) 0;
+        font-size: var(--theme--size--small);
+	}
+}

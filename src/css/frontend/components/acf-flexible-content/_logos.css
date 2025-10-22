@@ -1,0 +1,91 @@
+@import '@splidejs/splide/dist/css/splide.min';
+
+.members {
+    padding-top: clamp(60px, 7.778vw, 112px);
+    padding-bottom: clamp(60px, 7.778vw, 112px);
+    position: relative;
+    overflow: hidden;
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: clamp(44px, 5.833vw, 84px);
+    }
+
+    &__title {
+        border-bottom: clamp(2px, 0.417vw, 6px) solid currentColor;
+        text-align: center;
+
+        @media (max-width:991px) {
+            font-size: clamp(32px,4.17vw,50px);
+        }
+    }
+
+    &__logos {
+        min-width: 0;
+        max-width: 100%;
+
+        &:not(.splide) {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            /* gap: clamp(30px, 5.139vw, 74px); */
+            gap: clamp(30px, 3vw, 74px);
+            width: 100%;
+        }
+
+        /* @media (max-width:599px) {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            padding-bottom: 5px;
+        } */
+
+        .splide__slide {
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1;
+            /* background-color: white; */
+            display: flex;
+            height: auto;
+            /* width: clamp(100px, 12.083vw ,174px); */
+            flex-shrink: 0;
+            padding: 10px;
+
+            @media (max-width:500px) {
+                aspect-ratio: 4/3;
+            }
+
+            img {
+                object-fit: contain;
+                height: auto;
+            }
+        }
+    }
+
+    .shape-4 {
+        right: 0;
+        top: 20%;
+    }
+}
+
+.content-image--layout-default,
+.content-image--layout-alt {
+    & + .members {
+        @media (min-width:768px) {
+            padding-top: 0;
+        }
+
+        .theme-icon {
+            display: none;
+        }
+    }
+}
+
+.content-only {
+    & + .members {
+        padding-top: 0;
+    }
+}

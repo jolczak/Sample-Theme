@@ -1,0 +1,41 @@
+.content-only {
+    --width: 100%;
+    padding-top: clamp(36px, 5vw, 72px);
+    padding-bottom: clamp(36px, 5vw, 72px);
+    position: relative;
+
+    &--width-narrow {
+        --width: clamp(300px, 55.556vw, 800px);
+    }
+
+    &__inner {
+        margin-left: auto;
+        margin-right: auto;
+        width: var(--width);
+        display: flex;
+        flex-direction: column;
+        row-gap: var(--theme--space--20);
+        align-items: stretch;
+
+        a:not(.btn) {
+            color: currentColor;
+            font-weight: 600;
+        }
+
+        .btn {
+            align-self: flex-start;
+        }
+
+        img[src*="theme-30-logo"] {
+            @media (max-width:500px) {
+                max-width: clamp(180px, 50vw, 220px);
+            }   
+        }
+    }
+
+    & + .content-boxes {
+        @media (min-width:768px) {
+            padding-top: 0;
+        }
+    }
+}

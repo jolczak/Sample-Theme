@@ -1,0 +1,114 @@
+.site-header {
+	background-color: var(--theme--color--primary);
+	color: var(--theme--color--beige);
+	font-family: var(--theme--font--secondary);
+	padding-top: var(--theme--space--30);
+	padding-bottom: var(--theme--space--30);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100000;
+    transition: background .2s ease-out;
+
+    @media (max-width:500px) {
+        padding-top: var(--theme--space--50);
+        padding-bottom: var(--theme--space--50);
+    }
+
+    &--transparent {
+        background-color: transparent;
+    }
+
+	&__inner {
+		align-items: center;
+		display: flex;
+		justify-content: space-between;
+		column-gap: var(--theme--space--50);
+        
+        @media (max-width:500px) {
+            column-gap: var(--theme--space--30);
+        }
+	}
+
+	&__logo {
+		img {
+			display: block;
+			width: clamp(160px, 18.54vw, 267px);
+			height: auto;
+		}
+	}
+
+	&__nav {
+		margin-left: auto;
+
+        @media (max-width:500px) {
+            margin-left: 0;
+            order: 100;
+        }
+	}
+
+    &__mobile-nav-toggle {
+        align-items: stretch;
+        background: none;
+        border: none;
+        color: currentColor;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 6px;
+        padding: 0;
+
+        @media (min-width:992px) {
+            display: none;
+        }
+
+        i {
+            background-color: currentColor;
+            display: block;
+            height: 3px;
+            width: clamp(26px, 2.08vw, 30px);
+            border-radius: 0;
+        }
+    }
+
+	&__search-toggle {
+		--icon-size: 18px;
+		background: none;
+		border: none;
+		color: currentColor;
+		cursor: pointer;
+		display: flex;
+		padding: 0;
+
+        @media (max-width:500px) {
+            margin-left: auto;
+            --icon-size: 25px;
+        }
+
+        .close {
+            display: none;
+        }
+
+        &.active {
+            .open {
+                display: none;
+            }
+
+            .close {
+                display: block;
+            }
+        }
+
+		svg {
+			display: block;
+			height: 100%;
+			width: 100%;
+		}
+
+		.theme-icon {
+			--size: var(--icon-size);
+		}
+	}
+}

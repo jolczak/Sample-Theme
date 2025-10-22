@@ -1,0 +1,21 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--theme--font--secondary);
+	font-weight: inherit;
+}
+
+h1,
+h2 {
+	font-size: clamp(40px, 4.17vw, 60px);
+	line-height: 1.325;
+}
+
+h3 {
+	font-weight: 300;
+	font-size: clamp(22px, 2.64vw, 38px);
+	line-height: 1.34;
+}
